@@ -1,6 +1,8 @@
 # SlotForge — Browser-Based Slot Machine
 
-A premium, browser-based slot machine game built with pure **HTML, CSS, and vanilla JavaScript** (zero dependencies, zero build step). Game logic ported directly from the original [Node.js CLI project](https://github.com/Srinjoy-uWu/Gambling-Project-CLI).
+A premium, browser-based slot machine game built with pure **HTML, CSS, and vanilla JavaScript** (zero dependencies, zero build step). Game logic ported directly from the original [Gambling Game CLI](https://github.com/Srinjoy-uWu/Gambling-Project-CLI) repository.
+
+> **Note:** The frontend (HTML + CSS) is **purely vibecoded** 🎨 — entirely AI-assisted design with no manual styling work. The core JavaScript game logic (`spin`, `transpose`, `getWinnings`) is taken directly from the [Gambling Game CLI](https://github.com/Srinjoy-uWu/Gambling-Project-CLI) repository, another project from the same profile.
 
 ---
 
@@ -99,7 +101,7 @@ Gambling Game - WEB/
 ## Original CLI Project
 
 This web version is a port of the Node.js CLI slot machine:
-- **Repo**: https://github.com/Srinjoy-uWu/Gambling-Project
+- **Repo**: [Gambling Game CLI](https://github.com/Srinjoy-uWu/Gambling-Project-CLI) — same GitHub profile
 - **Tutorial**: JavaScript Full Course for Beginners — https://www.youtube.com/watch?v=E3XxeE7NF30
 
 ---
