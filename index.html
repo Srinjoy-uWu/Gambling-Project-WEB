@@ -1,0 +1,248 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="A premium browser-based slot machine game with immersive casino aesthetics. Deposit, pick your lines, place your bet, and spin to win!" />
+  <title>SlotForge — Premium Casino Slot Machine</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+  <!-- ========== BACKGROUND PARTICLES ========== -->
+  <div class="bg-particles" aria-hidden="true">
+    <div class="particle"></div><div class="particle"></div><div class="particle"></div>
+    <div class="particle"></div><div class="particle"></div><div class="particle"></div>
+    <div class="particle"></div><div class="particle"></div><div class="particle"></div>
+    <div class="particle"></div><div class="particle"></div><div class="particle"></div>
+  </div>
+
+  <!-- ========== DEPOSIT SCREEN ========== -->
+  <section id="deposit-screen" class="screen active" role="main" aria-labelledby="deposit-title">
+    <div class="card deposit-card">
+      <div class="logo-wrap">
+        <div class="logo-icon" aria-hidden="true">&#127920;</div>
+        <h1 id="deposit-title" class="logo-text">SlotForge</h1>
+        <p class="logo-sub">Premium Casino Experience</p>
+      </div>
+
+      <div class="divider"></div>
+
+      <div class="form-group">
+        <label class="input-label" for="deposit-input">Starting Balance</label>
+        <div class="input-wrap">
+          <span class="input-prefix">$</span>
+          <input
+            id="deposit-input"
+            class="input-field"
+            type="number"
+            min="1"
+            step="any"
+            placeholder="e.g. 100"
+            autocomplete="off"
+            aria-describedby="deposit-error"
+          />
+        </div>
+        <p id="deposit-error" class="error-msg" role="alert" aria-live="polite"></p>
+      </div>
+
+      <div class="quick-amounts" aria-label="Quick deposit amounts">
+        <button class="quick-btn" data-amount="50"  aria-label="Deposit $50">$50</button>
+        <button class="quick-btn" data-amount="100" aria-label="Deposit $100">$100</button>
+        <button class="quick-btn" data-amount="250" aria-label="Deposit $250">$250</button>
+        <button class="quick-btn" data-amount="500" aria-label="Deposit $500">$500</button>
+      </div>
+
+      <button id="deposit-btn" class="btn btn-primary" aria-label="Confirm deposit and start game">
+        <span class="btn-text">Enter Casino</span>
+        <span class="btn-icon" aria-hidden="true">&#8594;</span>
+      </button>
+
+      <p class="disclaimer">Play responsibly. This is a demo game only.</p>
+    </div>
+  </section>
+
+  <!-- ========== GAME SCREEN ========== -->
+  <section id="game-screen" class="screen" role="main" aria-labelledby="game-title">
+
+    <!-- Header / Balance -->
+    <header class="game-header" role="banner">
+      <div class="header-brand">
+        <span class="header-logo" aria-hidden="true">&#127920;</span>
+        <h1 id="game-title" class="header-title">SlotForge</h1>
+      </div>
+      <div class="balance-display" aria-live="polite" aria-label="Current balance">
+        <span class="balance-label">Balance</span>
+        <span id="balance-value" class="balance-amount">$0.00</span>
+      </div>
+    </header>
+
+    <div class="game-layout">
+
+      <!-- ===== SLOT MACHINE ===== -->
+      <div class="machine-wrap">
+
+        <!-- Win Banner -->
+        <div id="win-banner" class="win-banner" role="status" aria-live="assertive" aria-atomic="true">
+          <span id="win-banner-text" class="win-banner-text"></span>
+        </div>
+
+        <!-- Reel Grid -->
+        <div class="machine-body" aria-label="Slot machine reels">
+          <div class="reels-container" id="reels-container" role="img" aria-label="3x3 slot grid">
+            <div class="reel-cell" id="cell-0-0" data-row="0"><span class="symbol">?</span></div>
+            <div class="reel-cell" id="cell-0-1" data-row="0"><span class="symbol">?</span></div>
+            <div class="reel-cell" id="cell-0-2" data-row="0"><span class="symbol">?</span></div>
+            <div class="reel-cell" id="cell-1-0" data-row="1"><span class="symbol">?</span></div>
+            <div class="reel-cell" id="cell-1-1" data-row="1"><span class="symbol">?</span></div>
+            <div class="reel-cell" id="cell-1-2" data-row="1"><span class="symbol">?</span></div>
+            <div class="reel-cell" id="cell-2-0" data-row="2"><span class="symbol">?</span></div>
+            <div class="reel-cell" id="cell-2-1" data-row="2"><span class="symbol">?</span></div>
+            <div class="reel-cell" id="cell-2-2" data-row="2"><span class="symbol">?</span></div>
+          </div>
+
+          <!-- Row line indicators -->
+          <div class="row-indicators" aria-hidden="true">
+            <div class="row-indicator" id="indicator-0" title="Row 1">1</div>
+            <div class="row-indicator" id="indicator-1" title="Row 2">2</div>
+            <div class="row-indicator" id="indicator-2" title="Row 3">3</div>
+          </div>
+        </div>
+
+        <!-- Payout table -->
+        <div class="payout-table" aria-label="Symbol payout table">
+          <h3 class="payout-title">Paytable</h3>
+          <div class="payout-grid">
+            <div class="payout-row">
+              <span class="sym sym-a" aria-label="Symbol A">A</span>
+              <span class="payout-desc">Triple = <strong>5&times;</strong> bet</span>
+              <span class="payout-rarity">Rare</span>
+            </div>
+            <div class="payout-row">
+              <span class="sym sym-b" aria-label="Symbol B">B</span>
+              <span class="payout-desc">Triple = <strong>4&times;</strong> bet</span>
+              <span class="payout-rarity">Uncommon</span>
+            </div>
+            <div class="payout-row">
+              <span class="sym sym-c" aria-label="Symbol C">C</span>
+              <span class="payout-desc">Triple = <strong>3&times;</strong> bet</span>
+              <span class="payout-rarity">Common</span>
+            </div>
+            <div class="payout-row">
+              <span class="sym sym-d" aria-label="Symbol D">D</span>
+              <span class="payout-desc">Triple = <strong>2&times;</strong> bet</span>
+              <span class="payout-rarity">Very Common</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- ===== CONTROLS PANEL ===== -->
+      <div class="controls-panel">
+
+        <!-- Lines Selector -->
+        <fieldset class="control-group" aria-labelledby="lines-label">
+          <legend id="lines-label" class="control-label">Bet Lines</legend>
+          <div class="lines-toggle" role="group" aria-label="Select number of lines">
+            <button class="line-btn active" id="line-btn-1" data-lines="1" aria-pressed="true"  aria-label="1 line">1</button>
+            <button class="line-btn"        id="line-btn-2" data-lines="2" aria-pressed="false" aria-label="2 lines">2</button>
+            <button class="line-btn"        id="line-btn-3" data-lines="3" aria-pressed="false" aria-label="3 lines">3</button>
+          </div>
+        </fieldset>
+
+        <!-- Bet Amount -->
+        <div class="control-group">
+          <label class="control-label" for="bet-input">Bet Per Line</label>
+          <div class="input-wrap">
+            <span class="input-prefix">$</span>
+            <input
+              id="bet-input"
+              class="input-field"
+              type="number"
+              min="1"
+              step="any"
+              placeholder="Amount"
+              autocomplete="off"
+              aria-describedby="bet-error"
+            />
+          </div>
+          <p id="bet-error" class="error-msg" role="alert" aria-live="polite"></p>
+
+          <!-- Bet quick-fill -->
+          <div class="bet-quick" aria-label="Quick bet amounts">
+            <button class="bet-quick-btn" data-frac="0.1"  aria-label="10% of balance">10%</button>
+            <button class="bet-quick-btn" data-frac="0.25" aria-label="25% of balance">25%</button>
+            <button class="bet-quick-btn" data-frac="0.5"  aria-label="50% of balance">Half</button>
+            <button class="bet-quick-btn" data-frac="1"    aria-label="All-in">All-in</button>
+          </div>
+        </div>
+
+        <!-- Total wager display -->
+        <div class="wager-display" aria-live="polite" aria-label="Total wager amount">
+          <span class="wager-label">Total Wager</span>
+          <span id="wager-value" class="wager-amount">$0.00</span>
+        </div>
+
+        <!-- Spin Button -->
+        <button id="spin-btn" class="btn btn-spin" aria-label="Spin the slot machine">
+          <span class="spin-icon" aria-hidden="true">&#8635;</span>
+          <span class="btn-text">SPIN</span>
+        </button>
+
+        <!-- Result message -->
+        <div id="result-msg" class="result-msg" role="status" aria-live="polite" aria-atomic="true"></div>
+
+        <!-- Action buttons -->
+        <div class="action-btns">
+          <button id="cashout-btn" class="btn btn-outline" aria-label="Cash out and return to deposit screen">
+            &#128184; Cash Out
+          </button>
+        </div>
+
+        <!-- Stats -->
+        <div class="stats-panel" aria-label="Session statistics">
+          <div class="stat-item">
+            <span class="stat-label">Spins</span>
+            <span id="stat-spins" class="stat-value">0</span>
+          </div>
+          <div class="stat-item">
+            <span class="stat-label">Wins</span>
+            <span id="stat-wins" class="stat-value">0</span>
+          </div>
+          <div class="stat-item">
+            <span class="stat-label">Best Win</span>
+            <span id="stat-best" class="stat-value">$0</span>
+          </div>
+        </div>
+
+      </div><!-- /controls-panel -->
+    </div><!-- /game-layout -->
+  </section>
+
+  <!-- ========== GAME OVER OVERLAY ========== -->
+  <div id="gameover-overlay" class="overlay" role="dialog" aria-modal="true" aria-labelledby="gameover-title" hidden>
+    <div class="overlay-card">
+      <div class="overlay-icon" aria-hidden="true">&#128184;</div>
+      <h2 id="gameover-title" class="overlay-title">Broke!</h2>
+      <p class="overlay-sub">You've run out of money. Better luck next time!</p>
+      <button id="gameover-restart" class="btn btn-primary" aria-label="Start a new game">Play Again</button>
+    </div>
+  </div>
+
+  <!-- ========== CASHOUT OVERLAY ========== -->
+  <div id="cashout-overlay" class="overlay" role="dialog" aria-modal="true" aria-labelledby="cashout-title" hidden>
+    <div class="overlay-card">
+      <div class="overlay-icon" aria-hidden="true">&#127942;</div>
+      <h2 id="cashout-title" class="overlay-title">Cashed Out!</h2>
+      <p class="overlay-sub">You walked away with</p>
+      <p id="cashout-amount" class="overlay-amount">$0.00</p>
+      <button id="cashout-restart" class="btn btn-primary" aria-label="Start a new game">Play Again</button>
+    </div>
+  </div>
+
+  <script src="game.js"></script>
+</body>
+</html>
